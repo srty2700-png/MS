@@ -792,7 +792,7 @@
     </div>
 
     <button type="button" onclick="event.stopPropagation(); dismissIntroSplash();" class="splash-skip-btn">
-      
+      تخطي الدخولية
     </button>
   </div>
 
@@ -1138,7 +1138,8 @@
           <div class="flex flex-col md:flex-row gap-2.5">
             <div class="relative flex-1">
               <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-              <input type="search" id="searchInput" oninput="updateUI()" placeholder="ابحث بالاسم أو القطاع أو الإحداثيات أو MGRS..." class="w-full pr-9 pl-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-moi-primary outline-none text-xs sm:text-sm font-semibold" />
+              <input type="text" id="searchInput" name="ops_point_filter_q" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly');" oninput="updateUI()" placeholder="ابحث بالاسم أو القطاع أو الإحداثيات أو MGRS..." class="w-full pr-9 pl-9 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-moi-primary outline-none text-xs sm:text-sm font-semibold" />
+              <button type="button" id="clearSearchBtn" onclick="clearSearchAndFilters()" title="مسح البحث" class="hidden w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold absolute left-2.5 top-1/2 -translate-y-1/2 items-center justify-center cursor-pointer">✕</button>
             </div>
 
             <select id="qrFormatSelect" onchange="updateUI()" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-moi-primary outline-none text-xs font-bold text-moi-primary">
@@ -1262,7 +1263,7 @@
         <h2 class="text-xl font-extrabold">التطبيق مقفل ومشفّر</h2>
         <p class="text-xs text-moi-goldLight mt-1">أدخل رمز المرور لفك تشفير الإحداثيات المحفوظة</p>
       </div>
-      <input type="password" id="unlockPinInput" onkeydown="if(event.key==='Enter') unlockAppWithPin();" placeholder="رمز المرور" class="w-full px-4 py-3 rounded-xl bg-white/95 text-slate-900 text-center text-base font-bold outline-none focus:ring-2 focus:ring-moi-gold" />
+      <input type="password" id="unlockPinInput" name="ops_unlock_pin" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" onkeydown="if(event.key==='Enter') unlockAppWithPin();" placeholder="رمز المرور" class="w-full px-4 py-3 rounded-xl bg-white/95 text-slate-900 text-center text-base font-bold outline-none focus:ring-2 focus:ring-moi-gold" />
       <p id="unlockErrorMsg" class="hidden text-xs font-bold text-red-200 bg-red-900/50 border border-red-400/40 rounded-lg py-2 px-3"></p>
       <button type="button" onclick="unlockAppWithPin()" class="btn-official w-full bg-moi-gold hover:bg-moi-goldLight text-moi-dark font-extrabold text-sm cursor-pointer">فتح القفل</button>
       <button type="button" onclick="emergencyWipeFromLock()" class="text-[11px] font-bold text-red-200/85 hover:text-red-100 underline cursor-pointer">مسح طارئ وإعادة تعيين التطبيق</button>
@@ -1282,8 +1283,8 @@
           <span id="securityCryptoBadge" class="px-2 py-0.5 rounded-full bg-white/80 font-mono text-[10px] font-bold">AES-GCM 256</span>
         </div>
         <div class="space-y-2.5">
-          <input type="password" id="secNewPin" placeholder="رمز مرور جديد (4 إلى 16 حرفاً أو رقماً)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-moi-primary" />
-          <input type="password" id="secConfirmPin" placeholder="تأكيد رمز المرور" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-moi-primary" />
+          <input type="password" id="secNewPin" name="ops_new_pin" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" placeholder="رمز مرور جديد (4 إلى 16 حرفاً أو رقماً)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-moi-primary" />
+          <input type="password" id="secConfirmPin" name="ops_confirm_pin" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" placeholder="تأكيد رمز المرور" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-moi-primary" />
           <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
             <input type="checkbox" id="secAutoLockToggle" checked class="w-4 h-4 accent-moi-primary rounded" />
             <span>قفل تلقائي بعد 5 دقائق من الخمول</span>
@@ -2567,6 +2568,18 @@
     document.addEventListener('DOMContentLoaded', async () => {
       initIntroSplash();
 
+      // تفريغ خانة البحث ومنع أي تعبئة تلقائية من المتصفح عند الفتح
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) {
+        searchEl.value = '';
+        setTimeout(() => {
+          if (document.activeElement !== searchEl && searchEl.value) {
+            searchEl.value = '';
+            updateUI();
+          }
+        }, 300);
+      }
+
       if (typeof qrcode !== 'undefined' && qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) {
         qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
       }
@@ -3668,21 +3681,27 @@
 
     async function applyImportBundle(bundle, mode) {
       const taggedPoints = bundle.points.map(p => ({ ...p, sourceFile: bundle.fileName || 'ملف الإحداثيات' }));
+      const targetFileName = bundle.fileName || 'ملف الإحداثيات';
       if (mode === 'merge') {
         appState.points = deduplicatePoints([...appState.points, ...taggedPoints]);
         const uniqueFiles = Array.from(new Set(appState.points.map(p => p.sourceFile || 'ملف الإحداثيات')));
-        appState.fileName = uniqueFiles.length > 1 ? `${uniqueFiles.length} ملفات مرفوعة` : (uniqueFiles[0] || bundle.fileName);
+        appState.fileName = uniqueFiles.length > 1 ? `${uniqueFiles.length} ملفات مرفوعة` : (uniqueFiles[0] || targetFileName);
       } else {
         appState.points = taggedPoints;
-        appState.fileName = bundle.fileName;
+        appState.fileName = targetFileName;
         selectedIds.clear();
         expandedGroups.clear();
-        activeSector = 'ALL';
       }
+      // تفريغ البحث وإلغاء أي تصفية سابقة وفتح قائمة الملف المستورد فوراً لتظهر جميع النقاط
+      activeSector = 'ALL';
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
+      expandedGroups.add(targetFileName);
+
       appState.importedAt = bundle.importedAt;
       await saveToStorage();
       updateUI();
-      showToast(`تم استيراد ${taggedPoints.length} نقطة من "${bundle.fileName}". اضغط على السهم أسفل الـ QR لعرض النقاط.`, 'success');
+      showToast(`تم استيراد ${taggedPoints.length} نقطة من "${targetFileName}" بنجاح.`, 'success');
     }
 
     // ==================== محللات الصيغ الجغرافية ====================
@@ -5410,8 +5429,9 @@
 
       if (masterEntries.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full app-card p-8 text-center text-sm font-bold text-slate-500">
-            لا توجد رموز QR مطابقة للبحث أو التصفية الحالية.
+          <div class="col-span-full app-card p-8 text-center space-y-3">
+            <div class="text-sm font-bold text-slate-500">لا توجد رموز QR مطابقة للبحث أو التصفية الحالية.</div>
+            <button type="button" onclick="clearSearchAndFilters()" class="btn-official bg-moi-primary hover:bg-moi-emerald text-white text-xs font-bold px-4 cursor-pointer">مسح البحث وعرض جميع النقاط</button>
           </div>
         `;
         return;
@@ -5650,8 +5670,9 @@
 
         if (groupsMap.size === 0) {
           container.innerHTML = `
-            <div class="app-card p-8 text-center text-sm font-bold text-slate-500">
-              لا توجد نقاط مطابقة لعبارة البحث الحالية.
+            <div class="app-card p-8 text-center space-y-3">
+              <div class="text-sm font-bold text-slate-500">لا توجد نقاط مطابقة لعبارة البحث الحالية.</div>
+              <button type="button" onclick="clearSearchAndFilters()" class="btn-official bg-moi-primary hover:bg-moi-emerald text-white text-xs font-bold px-4 cursor-pointer">مسح البحث وعرض جميع النقاط (${appState.points.length})</button>
             </div>
           `;
         }
@@ -5907,6 +5928,13 @@
       updateUI();
     }
 
+    function clearSearchAndFilters() {
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
+      activeSector = 'ALL';
+      updateUI();
+    }
+
     function updateSelectionUI() {
       const visible = getFilteredPoints();
       const count = selectedIds.size;
@@ -5915,12 +5943,19 @@
       const toolbar = document.getElementById('selectionToolbar');
       const mobileBar = document.getElementById('mobileSelectionBar');
       const selBtn = document.getElementById('selectAllBtn');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const searchVal = (document.getElementById('searchInput')?.value || '').trim();
       const isPointsTab = activeWorkspaceTab === 'points';
 
-      if (visible.length > 0 && isPointsTab) {
+      if (clearSearchBtn) {
+        clearSearchBtn.classList.toggle('hidden', !searchVal);
+        clearSearchBtn.classList.toggle('flex', !!searchVal);
+      }
+
+      if (appState.points.length > 0 && isPointsTab) {
         toolbar.classList.remove('hidden');
         document.getElementById('selectionCountText').textContent = `المحدد: ${count} من ${visible.length}`;
-        const allSel = visible.every(p => selectedIds.has(p.id));
+        const allSel = visible.length > 0 && visible.every(p => selectedIds.has(p.id));
         if (selBtn) selBtn.textContent = allSel ? 'إلغاء تحديد الكل' : 'تحديد الكل';
       } else {
         toolbar.classList.add('hidden');

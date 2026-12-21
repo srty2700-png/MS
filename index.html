@@ -516,8 +516,8 @@
     .splash-eagle-wrap {
       position: relative;
       z-index: 3;
-      width: 168px;
-      height: 124px;
+      width: 196px;
+      height: 132px;
       opacity: 0;
       transform: translate3d(0, 14px, 0) scale(0.5);
       will-change: transform, opacity;
@@ -747,25 +747,24 @@
 
       <!-- المرحلة 1: انبثاق شعار العقاب الذهبي -->
       <div class="splash-eagle-wrap">
-        <svg viewBox="0 0 220 155" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-[0_6px_18px_rgba(201,174,126,0.45)]" aria-label="شعار العقاب">
+        <svg viewBox="0 52 480 310" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-[0_6px_18px_rgba(201,174,126,0.45)]" aria-label="شعار العقاب الذهبي">
           <defs>
             <linearGradient id="splashEagleGold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#F6E3B4"/>
-              <stop offset="45%" stop-color="#C9AE7E"/>
-              <stop offset="100%" stop-color="#9A7C4A"/>
+              <stop offset="0%" stop-color="#F2DEB0"/>
+              <stop offset="48%" stop-color="#C9AE7E"/>
+              <stop offset="100%" stop-color="#9E8250"/>
             </linearGradient>
           </defs>
-          <!-- الجناح الأيسر -->
-          <path fill="url(#splashEagleGold)" d="M98 62 C78 36, 42 18, 10 22 C24 34, 42 42, 60 46 C38 42, 20 40, 8 44 C26 54, 46 58, 66 58 C44 58, 28 60, 16 66 C34 72, 56 72, 74 68 C56 74, 40 80, 28 88 C48 88, 68 84, 84 76 C70 86, 56 96, 46 106 C66 102, 82 94, 96 82 Z"/>
-          <!-- الجناح الأيمن -->
-          <path fill="url(#splashEagleGold)" d="M122 62 C142 36, 178 18, 210 22 C196 34, 178 42, 160 46 C182 42, 200 40, 212 44 C194 54, 174 58, 154 58 C176 58, 192 60, 204 66 C186 72, 164 72, 146 68 C164 74, 180 80, 192 88 C172 88, 152 84, 136 76 C150 86, 164 96, 174 106 C154 102, 138 94, 124 82 Z"/>
-          <!-- الرأس والعنق -->
-          <path fill="url(#splashEagleGold)" d="M110 22 C102 22, 95 27, 94 34 C91 34, 86 36, 84 40 C88 41, 92 41, 95 40 C95 49, 97 56, 98 62 L122 62 C124 53, 125 43, 123 34 C122 26, 117 22, 110 22 Z"/>
-          <!-- الصدر والذيل -->
-          <path fill="url(#splashEagleGold)" d="M94 60 L126 60 L122 104 L110 112 L98 104 Z"/>
-          <path fill="url(#splashEagleGold)" d="M98 108 L86 138 C94 134, 100 130, 104 124 L102 146 L110 136 L118 146 L116 124 C120 130, 126 134, 134 138 L122 108 Z"/>
-          <!-- خط تفصيلي داخلي للصدر -->
-          <path fill="#142316" opacity="0.28" d="M110 68 C104 72, 101 80, 102 92 L110 99 L118 92 C119 80, 116 72, 110 68 Z"/>
+          <g fill="url(#splashEagleGold)">
+            <!-- الرأس والعنق والصدر (متجه لليسار) -->
+            <path d="M210 130 L223 94 C221 88 214 86 207 89 C205 90 203 92 202 93 C200 85 203 76 211 71 C219 65 230 63 243 64 C255 65 262 72 263 83 L270 130 L266 226 L214 226 Z"/>
+            <!-- النصف الأيسر المتصل (الكتف والجناح 7 ريشات + الساق والمخالب + نصف الذيل) -->
+            <path d="M241 128 L212 128 C178 128 156 108 154 78 C153 66 149 60 138 60 L124 60 C113 60 105 64 96 74 L1 174 L34 174 L71 128 L77 132 L16 203 L50 200 L88 146 L94 150 L34 232 L69 226 L107 162 L113 166 L55 261 C72 259 84 256 91 253 L128 176 L134 179 L100 250 L123 244 L150 184 L156 187 L132 243 L153 238 L171 189 L177 191 L161 238 L180 233 L194 188 L204 214 L175 258 L179 261 L160 281 L120 281 L120 300 L127 290 L138 290 L129 303 L137 309 L146 296 L154 290 L162 290 L171 305 L177 301 L171 288 L194 267 L219 250 L161 332 L193 332 L223 275 L228 278 L193 346 C203 346 211 344 218 341 L232 282 L237 284 L225 344 C228 350 234 356 240 359 L241 359 Z"/>
+            <!-- النصف الأيمن المتناظر تماماً -->
+            <g transform="translate(480, 0) scale(-1, 1)">
+              <path d="M241 128 L212 128 C178 128 156 108 154 78 C153 66 149 60 138 60 L124 60 C113 60 105 64 96 74 L1 174 L34 174 L71 128 L77 132 L16 203 L50 200 L88 146 L94 150 L34 232 L69 226 L107 162 L113 166 L55 261 C72 259 84 256 91 253 L128 176 L134 179 L100 250 L123 244 L150 184 L156 187 L132 243 L153 238 L171 189 L177 191 L161 238 L180 233 L194 188 L204 214 L175 258 L179 261 L160 281 L120 281 L120 300 L127 290 L138 290 L129 303 L137 309 L146 296 L154 290 L162 290 L171 305 L177 301 L171 288 L194 267 L219 250 L161 332 L193 332 L223 275 L228 278 L193 346 C203 346 211 344 218 341 L232 282 L237 284 L225 344 C228 350 234 356 240 359 L241 359 Z"/>
+            </g>
+          </g>
         </svg>
       </div>
 
@@ -1594,39 +1593,40 @@
             <option value="net.psyberia.offlinemaps">OfflineMaps</option>
           </select>
         </div>
-        <div id="viewerPointsList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+        <div id="viewerPointsList" class="space-y-2"></div>
       </div>
     </div>
   </div>
 
-  <!-- ورقة الطباعة الرسمية المخفية -->
+  <!-- حاوية الطباعة الرسمية A4 -->
   <div id="printSheet"></div>
 
   <script>
-    // ==================== الثوابت والحالة العامة للتطبيق ====================
-    const STORAGE_KEY = 'moi_ops_coords_v1';
-    const SECURITY_META_KEY = 'moi_ops_sec_meta_v1';
-    const LOGO_STORAGE_KEY = 'moi_ops_logo_v1';
+    const STORAGE_KEY = 'moi_ops_coords_v2';
+    const SECURITY_META_KEY = 'moi_ops_sec_meta_v2';
+    const LOGO_STORAGE_KEY = 'moi_ops_custom_logo_v2';
     const PUBLIC_URL_STORAGE_KEY = 'moi_ops_public_url_v1';
     const ALPINE_PKG_STORAGE_KEY = 'moi_ops_alpine_pkg_v1';
-    const SOUND_STORAGE_KEY = 'moi_ops_sound_enabled_v1';
+    const SOUND_STORAGE_KEY = 'moi_ops_click_sound_v1';
     const AUTO_LOCK_MS = 5 * 60 * 1000;
     const MAX_IMPORT_FILE_BYTES = 15 * 1024 * 1024;
     const MASTER_SPLIT_CHUNK_SIZE = 8;
 
-    const OFFICIAL_EAGLE_SVG = `<svg viewBox="0 0 220 155" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-      <defs>
-        <linearGradient id="officialEagleGold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#D4B883"/>
-          <stop offset="50%" stop-color="#B69A6B"/>
-          <stop offset="100%" stop-color="#8A6E40"/>
-        </linearGradient>
-      </defs>
-      <path fill="url(#officialEagleGold)" d="M98 62 C78 36, 42 18, 10 22 C24 34, 42 42, 60 46 C38 42, 20 40, 8 44 C26 54, 46 58, 66 58 C44 58, 28 60, 16 66 C34 72, 56 72, 74 68 C56 74, 40 80, 28 88 C48 88, 68 84, 84 76 C70 86, 56 96, 46 106 C66 102, 82 94, 96 82 Z"/>
-      <path fill="url(#officialEagleGold)" d="M122 62 C142 36, 178 18, 210 22 C196 34, 178 42, 160 46 C182 42, 200 40, 212 44 C194 54, 174 58, 154 58 C176 58, 192 60, 204 66 C186 72, 164 72, 146 68 C164 74, 180 80, 192 88 C172 88, 152 84, 136 76 C150 86, 164 96, 174 106 C154 102, 138 94, 124 82 Z"/>
-      <path fill="url(#officialEagleGold)" d="M110 22 C102 22, 95 27, 94 34 C91 34, 86 36, 84 40 C88 41, 92 41, 95 40 C95 49, 97 56, 98 62 L122 62 C124 53, 125 43, 123 34 C122 26, 117 22, 110 22 Z"/>
-      <path fill="url(#officialEagleGold)" d="M94 60 L126 60 L122 104 L110 112 L98 104 Z"/>
-      <path fill="url(#officialEagleGold)" d="M98 108 L86 138 C94 134, 100 130, 104 124 L102 146 L110 136 L118 146 L116 124 C120 130, 126 134, 134 138 L122 108 Z"/>
+    const OFFICIAL_EAGLE_SVG = `<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-label="شعار العقاب الذهبي السوري">
+      <g fill="#B09A6E">
+        <!-- النجوم الثلاث المقوّسة فوق رأس العقاب -->
+        <polygon points="240,2 245,17 261,17 248,27 253,42 240,32.5 227,42 232,27 219,17 235,17"/>
+        <polygon transform="translate(183,36) rotate(-14)" points="0,-21 5,-7 20,-7 8,2.5 12.5,17 0,8 -12.5,17 -8,2.5 -20,-7 -5,-7"/>
+        <polygon transform="translate(297,36) rotate(14)" points="0,-21 5,-7 20,-7 8,2.5 12.5,17 0,8 -12.5,17 -8,2.5 -20,-7 -5,-7"/>
+        <!-- الرأس والعنق والصدر (متجه لليسار) -->
+        <path d="M210 130 L223 94 C221 88 214 86 207 89 C205 90 203 92 202 93 C200 85 203 76 211 71 C219 65 230 63 243 64 C255 65 262 72 263 83 L270 130 L266 226 L214 226 Z"/>
+        <!-- النصف الأيسر المتصل (الكتف والجناح 7 ريشات + الساق والمخالب + نصف الذيل) -->
+        <path d="M241 128 L212 128 C178 128 156 108 154 78 C153 66 149 60 138 60 L124 60 C113 60 105 64 96 74 L1 174 L34 174 L71 128 L77 132 L16 203 L50 200 L88 146 L94 150 L34 232 L69 226 L107 162 L113 166 L55 261 C72 259 84 256 91 253 L128 176 L134 179 L100 250 L123 244 L150 184 L156 187 L132 243 L153 238 L171 189 L177 191 L161 238 L180 233 L194 188 L204 214 L175 258 L179 261 L160 281 L120 281 L120 300 L127 290 L138 290 L129 303 L137 309 L146 296 L154 290 L162 290 L171 305 L177 301 L171 288 L194 267 L219 250 L161 332 L193 332 L223 275 L228 278 L193 346 C203 346 211 344 218 341 L232 282 L237 284 L225 344 C228 350 234 356 240 359 L241 359 Z"/>
+        <!-- النصف الأيمن المتناظر تماماً -->
+        <g transform="translate(480, 0) scale(-1, 1)">
+          <path d="M241 128 L212 128 C178 128 156 108 154 78 C153 66 149 60 138 60 L124 60 C113 60 105 64 96 74 L1 174 L34 174 L71 128 L77 132 L16 203 L50 200 L88 146 L94 150 L34 232 L69 226 L107 162 L113 166 L55 261 C72 259 84 256 91 253 L128 176 L134 179 L100 250 L123 244 L150 184 L156 187 L132 243 L153 238 L171 189 L177 191 L161 238 L180 233 L194 188 L204 214 L175 258 L179 261 L160 281 L120 281 L120 300 L127 290 L138 290 L129 303 L137 309 L146 296 L154 290 L162 290 L171 305 L177 301 L171 288 L194 267 L219 250 L161 332 L193 332 L223 275 L228 278 L193 346 C203 346 211 344 218 341 L232 282 L237 284 L225 344 C228 350 234 356 240 359 L241 359 Z"/>
+        </g>
+      </g>
     </svg>`;
 
     let appState = { points: [], fileName: '', importedAt: '' };
